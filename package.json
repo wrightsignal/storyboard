@@ -24,7 +24,8 @@
     "react-dom": "^18",
     "react-markdown": "^10.1.0",
     "rehype-sanitize": "^6.0.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "resend": "^6.12.2"
   },
   "devDependencies": {
     "@types/node": "^20",

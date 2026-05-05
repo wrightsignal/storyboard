@@ -19,7 +19,7 @@ todos:
     status: completed
   - id: slice-5
     content: "Slice 5: Resend notifications; rate limiting; OG images; a11y/mobile audit; custom domain; public launch"
-    status: in_progress
+    status: completed
 isProject: false
 ---
 

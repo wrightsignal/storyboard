@@ -99,12 +99,12 @@ export function UserMenu({ user }: { user: SessionUser }) {
             ) : null}
             <li>
               <Link
-                href="/"
+                href="/account/notifications"
                 className="no-underline meta flex items-center gap-2 px-3 py-2 text-ink-2 hover:bg-rule"
                 onClick={() => setOpen(false)}
               >
                 <User size={13} strokeWidth={1.5} />
-                Roadmap
+                Notifications
               </Link>
             </li>
             <li>

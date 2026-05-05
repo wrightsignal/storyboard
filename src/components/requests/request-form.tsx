@@ -48,6 +48,24 @@ export function RequestForm({ userId }: { userId: string }) {
 
     setBusy(true);
 
+    // Rate-limit check before insert
+    const rl = await fetch("/api/rate-limit", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "feature_request" }),
+    });
+    if (!rl.ok) {
+      setBusy(false);
+      const data = (await rl.json().catch(() => null)) as
+        | { message?: string }
+        | null;
+      setError(
+        data?.message ??
+          "We're getting a lot of requests right now. Try again in a minute."
+      );
+      return;
+    }
+
     const { error: insertError } = await supabase.from("feature_requests").insert({
       user_id: userId,
       title: t,

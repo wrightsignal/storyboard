@@ -12,6 +12,7 @@ export type Database = {
           display_name: string;
           avatar_url: string | null;
           is_admin: boolean;
+          email_notifications_enabled: boolean;
           created_at: string;
           updated_at: string;
         };
@@ -20,6 +21,7 @@ export type Database = {
           display_name?: string;
           avatar_url?: string | null;
           is_admin?: boolean;
+          email_notifications_enabled?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -28,6 +30,7 @@ export type Database = {
           display_name?: string;
           avatar_url?: string | null;
           is_admin?: boolean;
+          email_notifications_enabled?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -231,6 +234,66 @@ export type Database = {
         };
         Relationships: [];
       };
+      notifications_outbox: {
+        Row: {
+          id: string;
+          recipient_user_id: string;
+          kind: "status_change" | "admin_note" | "comment_reply";
+          item_id: string | null;
+          comment_id: string | null;
+          payload: Record<string, unknown>;
+          created_at: string;
+          sent_at: string | null;
+          error: string | null;
+          attempt_count: number;
+        };
+        Insert: {
+          id?: string;
+          recipient_user_id: string;
+          kind: "status_change" | "admin_note" | "comment_reply";
+          item_id?: string | null;
+          comment_id?: string | null;
+          payload?: Record<string, unknown>;
+          created_at?: string;
+          sent_at?: string | null;
+          error?: string | null;
+          attempt_count?: number;
+        };
+        Update: {
+          id?: string;
+          recipient_user_id?: string;
+          kind?: "status_change" | "admin_note" | "comment_reply";
+          item_id?: string | null;
+          comment_id?: string | null;
+          payload?: Record<string, unknown>;
+          created_at?: string;
+          sent_at?: string | null;
+          error?: string | null;
+          attempt_count?: number;
+        };
+        Relationships: [];
+      };
+      rate_limits: {
+        Row: {
+          user_id: string;
+          action: string;
+          window_start: string;
+          count: number;
+        };
+        Insert: {
+          user_id: string;
+          action: string;
+          window_start: string;
+          count?: number;
+        };
+        Update: {
+          user_id?: string;
+          action?: string;
+          window_start?: string;
+          count?: number;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -253,6 +316,10 @@ export type Database = {
         Args: { uid: string };
         Returns: boolean;
       };
+      bump_rate_limit: {
+        Args: { p_action: string };
+        Returns: number;
+      };
     };
     Enums: {
       roadmap_category:
@@ -274,6 +341,7 @@ export type Database = {
       roadmap_effort: "xs" | "s" | "m" | "l" | "xl";
       item_type: "sprint" | "feature" | "cleanup";
       feature_request_status: "pending" | "approved" | "merged" | "archived";
+      notification_kind: "status_change" | "admin_note" | "comment_reply";
     };
     CompositeTypes: {
       [_ in never]: never;
