@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #f5f5f4;
+  --color-text: #0b0b0b;
+  --color-moon-gray: #d9d9d9;
+  --color-dark-gray: #222222;
+  --color-mid-gray: #666666;
+  --color-light-gray: #eaeaea;
+  --color-accent: #2f6fed;
+
+  --color-success: #2d6a4f;
+  --color-warning: #b5620a;
+  --color-error: #a52a2a;
+  --color-neutral: #4a5568;
+  --color-info: #2f6fed;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 4vw + 1rem, 3.5rem);
+  line-height: 1.1;
+}
+
+h2 {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+
+h3 {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-light-gray);
+  transition: border-color 150ms ease;
+}
+
+a:hover {
+  border-bottom-color: var(--color-text);
+}
+
+a.no-underline {
+  border-bottom: none;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--color-light-gray);
+  margin: 64px 0;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .nav-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .meta {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
